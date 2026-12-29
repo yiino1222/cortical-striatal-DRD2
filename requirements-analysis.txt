@@ -1,0 +1,9 @@
+-r requirements.txt
+networkx==3.5
+matplotlib
+PyMuPDF
+reportlab
+pillow
+python-docx
+h5py
+openpyxl

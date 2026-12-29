@@ -1,0 +1,62 @@
+
+1/6  Gene selection, cortical overlap, score contrasts and RNA–ATAC estimates
+Bonferroni P, M02 1.105269848509224e-15
+Reselection P  0.0031
+Reselection P bank/ 0.0038
+SEA-AD signed difference 0.7082539601
+Within-module empirical P 0.5912
+DRD2 rank and denominator 3 1087
+DRD2 rank and denominator 1 443
+Green RNA, ATAC, and difference 0.9795216269 -0.029538965799999983 1.0090605927
+Green cross-assay intervals, nominal P values, two Holm adjustments and sensitivity intervals verified.
+Figure 3E. M02–DRD2 r, unadjusted Fisher 95% limits and BH q across 3,544 pairs 0.67453823676118 0.42605573508099 0.82838897646212 0.0062690170401995
+Figure 3E. Three positive and four negative adjusted associations, paired contrasts, and reported bootstrap frequencies checked.
+
+2/6  Direct receptor correlations within D2 projection neurons
+All 20 direct receptor comparisons and four SEA-AD cross-checks passed.
+
+3/6  Module screen, receptor rankings and target substitutions
+S4. Correlations, contrasts and multiplicity adjustments reproduced from the aggregate correlation matrix.
+S4D. Verified t interval and signed test against the same jackknife standard error.
+BICAN. The ranking reproduces the 31 STR genes and their overlap with M02.
+S5A–C. Verified within-score ranks for DRD2 and ADORA2A and across-target ranks for 317 fitted scores.
+3E. All 3,544 correlation tests and adjusted values, module ranks and 442 M02 differences verified.
+Figure 3E. Three positive and four negative adjusted associations, paired contrasts, and reported bootstrap frequencies checked.
+
+4/6  Score components recalculated from the included correlation matrix
+                                0         1
+component                  Common  Relative
+donors                         40        40
+design_rank                     9         9
+df                             30        30
+score_variance_fraction  0.918418  0.081582
+r2                       0.664178  0.138148
+p_r2                     0.000034  0.450837
+lo_r2                    0.410569 -0.221201
+hi_r2                    0.822407  0.464468
+r1                       -0.00593  0.369437
+p_r1                     0.974303  0.037437
+lo_r1                   -0.353892  0.023811
+hi_r1                    0.343474  0.636178
+delta                    0.670108 -0.231289
+lo_delta                  0.26605 -0.656115
+hi_delta                 1.033065  0.218865
+Z_DC                     3.292275 -1.000225
+p_delta                  0.000994  0.317202
+p_Williams               0.001249  0.321606
+p_r2_holm4               0.000136  0.901674
+p_r1_holm4               0.974303  0.112311
+p_delta_holm2            0.001988  0.317202
+p_r2_holm6               0.000204  0.951605
+p_r1_holm6               0.974303  0.149747
+p_delta_holm6            0.004969  0.951605
+
+5/6  Caudate contrasts from measurement correlation matrices
+RNA D2 minus D1 0.9795216269005336 95% CI 0.7527163094565603 1.177512004536376
+ATAC D2 minus D1 -0.02953896580305143 95% CI -0.22876014432161423 0.1696562760541226
+Figures 2G and 4 verified from aggregate correlations. Resampling is separate.
+
+6/6  Exploratory Parkinson’s disease results
+Aggregate checks passed for 24 within-PD rows and the case-control interaction.
+
+All aggregate checks passed. No individual-level model was refitted.
