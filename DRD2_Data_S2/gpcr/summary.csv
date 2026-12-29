@@ -1,0 +1,7 @@
+exclusions,group,n,self_first,self_top10,self_median_rank,DRD2_first,DRD2_top10,DRD2_median_rank,DRD2_median_r,median_score_r,self_r_above_DRD2,median_overlap,any_gpcr_in_panel
+all443,all,317,10,38,115,5,17,395,-0.255531262042,0.0701172081631,32,0,0
+all443,alternative,316,9,37,115,4,16,395.5,-0.256905432868,0.069994900939,32,0,0
+all443,expression_matched,8,1,2,39,1,1,173.5,0.00933388867733,-0.0325148396302,0,0,0
+target,all,317,10,44,108,5,16,394,-0.255839770551,0.0504956387669,37,0,109
+target,alternative,316,9,43,110,4,15,394.5,-0.257059687123,0.049724501757,37,0,109
+target,expression_matched,8,1,2,43,1,1,158,0.0352082285981,-0.0147220387926,0,0,4
