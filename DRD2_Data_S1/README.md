@@ -1,0 +1,40 @@
+# Data S1. Summary tables and analysis code
+
+A shared cortical transcriptional state tracks DRD2 expression in human striatal projection neurons
+
+This collection accompanies Figures 1–4, S1–S3 and Table S1. It contains gene-level and aggregate numerical results. The individual donor profiles, subject-level residuals, individual cells, genotype files and raw counts are excluded. Source data and study publications are identified in the manuscript key resources table. Follow provider terms for any download.
+
+## Self-contained checks
+
+From the extracted directory, run python check_data.py with Python 3.12, NumPy, pandas and SciPy. This checks the STR gene list, enrichment, both permutation tail counts, the matched-set tail count, SEA-AD contrast and ranks, the Figure 3E Fisher interval and multiple testing correction, and the Green difference of differences. It uses existing aggregate results. Running python overlap.py in a copy recalculates the enrichment table from the cortical assignments and gene screen.
+
+## Table guide
+
+- Figure 1 and Table S1. data/gene_screen.csv.gz contains all 15,277 genes. Rank uses the maximum regional P value after checking the three directions. The q column belongs to the source screening output and was not used for selection. STR_membership.csv has the top 31 and genes.csv records PC1 coefficients. In estimates.csv the rows with predictor panel use the BICAN-only STR set. CaH, Pu, NAC and SEA refer to caudate head, putamen, nucleus accumbens and SEA-AD caudate.
+- Figure 2 and Figures S1–S2. cortical_membership.csv and CTX_membership.csv list cortical genes, network assignments and scoring information. The full M02 module contains 2,414 genes. The CTX-only score excludes 28 overlapping genes. In regional score tables, 31 denotes STR and M02 denotes CTX-only. Use regions.csv, score_comparison.csv and the mean_tech rows of regional_components.csv and own_vs_other5.csv. DFC, AnG, ITG, MTG, STG and V1C form the main six-area set. Additional regions in the source tables were outside this comparison. The primary enrichment test uses permutation/joint_overlap_draws.csv.gz, excluding draw zero. Files under bank add bank stratification. The original screen files use the larger striatal universe. The split directory documents the internal disjoint-donor screens. Matched_sets.csv (lowercase filename) tests the within-module replacement null, distinct from property_matched_overlap.csv.
+- Figure 3A–D. receptors.csv reports signed associations and median CPM. BH_zero and BH_M02_zero correct tests across receptors for each score separately. GPCR is the class indicator. Dopamine contrasts and bootstrap summaries are in dopamine.csv and bootstrap.csv.
+- Figure 3E. Each cortical module was defined by coexpression in BICAN. Before scoring, I excluded the 443 tested GPCRs from all eight modules. M02 therefore retains 2,366 of 2,414 genes, including all 28 shared with STR. The CTX-only score in Figures 2, 3B and 3D uses a different set of 2,386 genes. The analyses use the same 40 SEA-AD donors.
+- data/module_gpcr_scan.csv gives all 3,544 correlations, unadjusted Fisher intervals, ranks and BH q values for tests against zero. data/module_overview.csv reports counts and ranks by module. data/M02_secondary_comparisons.csv compares the DRD2 correlation with each of the other 442 correlations. data/M02_secondary_ranks.csv provides bootstrap and leave-one-out rank summaries. artwork/Figure_3.svg contains the complete editable figure.
+- The calculation script for Figure 3E and copies of the four module tables are in the ctxblind directory of Data S2. Figure S5A–C examines how the choice of receptor for striatal gene selection affects its rank. Data S2 includes the target-specific scores and code.
+- Figures 2G and 4. caudate/data/correlations.csv, contrasts.csv, within_class.csv and split.csv contain results for the paired comparisons. The labels ending in SEA describe Figure 2G only. The Green cohort data concern caudate only. For the two RNA minus ATAC comparisons in Figure 4B and 4C (within_class.csv) and the difference between the contrasts in Figure 4D (RNA_minus_ATAC in contrasts.csv), lo and hi are unadjusted 95% limits using the same jackknife standard error and t approximation (90 degrees of freedom) as the corresponding nominal P value. The plotted P values in 4B and 4C apply Holm correction across the two within-class comparisons. For all three comparisons boot_lo and boot_hi give the paired donor bootstrap percentile limits for sensitivity. Details are in caudate/README.md.
+- Figure S3. sensitivity.csv reports the Menon results. The prefix me_ denotes nuclear sampling correction. CING and MTG refer to anterior cingulate and middle temporal cortex. The interaction.csv coefficient is for the anterior cingulate score by diagnosis term in the standardised difference model.
+- Other tables retain ancillary exploratory checks. The main figure legends and methods specify which comparisons are reported.
+
+## Additional inputs for refitting and plotting
+
+The analysis modules preserve the source study input conventions. Reconstructing the individual-level models requires the original data and the study-specific pseudobulk preparation steps described in STAR Methods. Scripts using the original analysis directory as an argument also require the corresponding intermediate arrays. These paths are not public accessions. The aggregate checks above run without them.
+
+The plotting code in draw.py documents the rendering of each panel. To regenerate donor scatterplots and the donor heatmap, the script also expects data/CaH.csv, Pu.csv, NAC.csv, SEA.csv, CING.csv and MTG.csv, plus caudate/data/points.csv. These are the ordered standardised donor residuals. They are deliberately excluded here. The compare_scores.py script also requires SEA.csv. Required plotting packages include Matplotlib, ReportLab, Liberation Sans and Liberation Serif. After creating the standalone figure files, run python legends.py to generate the review PDF with legends from legends.txt. The script uses PyMuPDF. To export 600 dpi TIFFs run python rasterize.py with PyMuPDF and Pillow.
+
+## Attribution
+
+I thank the donors, their families and all original data providers. The BICAN analyses use selected and transformed data from Ichihara et al., Zenodo 10.5281/zenodo.24403272, and Burger et al., Cell, 10.1016/j.cell.2026.10.026. NIH UM1MH130966, CC BY 4.0 and BICAN-BY-NR. SEA-AD data are provided by the Allen Institute for Brain Science, https://brain-map.org/consortia/sea-ad/our-data. Other resources include Green et al., GSE277313, Menon et al., 10.64898/2026.03.05.709922, IGVF and the Human Protein Atlas v26.0. No re-identification of donors is permitted.
+
+## Figure 3E and Table S1
+For the M02 score excluding the tested GPCRs, DRD2, CMKLR2 and GABBR1 were the three positive associations at BH q < 0.05 across all 3,544 pairs. Four associations were negative at this threshold. The unadjusted P values in Figure 3E compare signed correlations with DRD2. Of 442 comparisons, 125 passed Holm correction across all comparisons. These involved 124 of 287 negative correlations and one of 155 positive correlations (OR9A2). The positive and negative counts are descriptive. The rank summaries refer to 5,000 donor resamples within the same cohort, conditional on the original gene sets and receptor panel.
+
+Run python draw_table_s1.py from this directory with ReportLab, pandas, NumPy, Liberation Sans and Liberation Serif to reproduce the table from the aggregate screen. The script checks the ordered regional maxima, including the two rows with maximum P values of 5.08 × 10⁻⁷ and 5.11 × 10⁻⁷. Use --fonts to specify a different font directory.
+
+## Post hoc correlations between receptor transcripts in D2 SPNs
+
+The direct directory gives within-striatal correlations in the Results accompanying Figure 3E. See direct/README.md for the gene alias, covariates and Holm adjustment. Run python direct/check_direct.py to check the supplied aggregate table. The analysis does not alter the cortical module ranking.

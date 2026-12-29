@@ -1,0 +1,9 @@
+# Green outcome half-sample sensitivity
+
+Run `python green_halves.py /path/to/Striatum31_analysis` with the original project's dependencies and files. The script uses the current BICAN-only STR set and weights throughout. It compares partial correlations in the 127 caudate donors using the covariates in the main figure.
+
+The archived full-sample counts cover all 31 genes, but the split counts omit MAP3K12, FUS and IKBKB. See coverage.csv. The overlapping 28 genes were checked against the sums of split counts. No reduced score was substituted. Disjoint score A vs outcome B and the reverse require split counts for all three missing genes.
+
+In sensitivity.csv, the STR score always uses all nuclei. Receptor RNA and ATAC are recomputed from all nuclei or each existing half. This assesses sensitivity to sampling of the outcome. The score and outcomes still share nuclei. Rows are dependent, and do not constitute independent replications. Interaction equals the signed D2 minus D1 contrast for RNA minus the corresponding contrast for ATAC. The primary unadjusted 95% intervals (lo, hi) and nominal two-sided P values use a t approximation with 90 degrees of freedom and delete-one-donor jackknife standard errors (se). Sensitivity intervals (bootlo, boothi) give the 2.5th and 97.5th percentiles of 5,000 paired donor bootstrap resamples. The initial standardisation and gene weights are held fixed, with covariates refitted.
+
+In reliability.csv, r is the partial correlation between the two disjoint halves for the indicated receptor readout. The lo and hi columns are Fisher intervals. The bootstrap columns use 5,000 paired resamples. Both ATAC intervals include zero. At least one ATAC correlation is nonpositive in 968 of 5,000 draws. Simple attenuation correction would be undefined for those draws. The exact STR split reliability is also unavailable. I therefore report observed contrasts only. All resampling uses seed 87555 in the source project's routines.

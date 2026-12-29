@@ -1,0 +1,15 @@
+# Direct correlations of receptor transcripts within D2 spiny projection neurons
+
+This post hoc analysis uses the existing matched donor sets and design matrices for each region, with no further adjustment for M02. The unit is the donor pseudobulk for D2 SPNs in a single region. It does not measure coexpression within individual cells, protein abundance or receptor interactions.
+
+Run the following from a directory containing the required prepared inputs. NumPy, pandas and SciPy are required. The input files are not distributed with these summaries.
+
+    python direct.py --data /path/to/Striatum31_analysis/data --mapping /path/to/Data_S2/gpcr/mapped.csv --out .
+
+The inputs are SEA.npz, spn.npz, spn.csv.gz, meta.csv and genes.csv in the study analysis data folder, plus the mapping file from Data S2. The BICAN source feature CMKLR2 corresponds to SEA-AD GPR1 (ENSG00000183671). The original exact-symbol intersection used in the cross-cohort striatal screen did not match this alias. This analysis uses the original, unfiltered BICAN feature table for the specified receptors. It does not change the original screening universe.
+
+Counts are expressed as log2(1 + CPM) using each donor's full D2 SPN library denominator. Covariates are the same as for the original matched analysis, including technical measures from the matched samples. BICAN adjusts for age, age squared, sex, bank, RNA quality, postmortem interval, the missing interval indicator, log mean UMIs, contamination, GEM-X fraction and log nucleus count for each of frontal L2/3 IT, D1 SPN and D2 SPN samples, plus D1 and D2 striosome fractions. SEA-AD adjusts for age, sex, postmortem interval, Alzheimer’s disease neuropathologic change, cortical RNA integrity and log mean UMIs in each of the three sampled populations. Both use an intercept. CaH, Pu and NAC indicate caudate head, putamen and nucleus accumbens. BICAN regions share donors.
+
+Partial correlations are correlations of residuals. For n donors and design rank k including the intercept, two-sided t tests use n − k − 1 degrees of freedom and unadjusted Fisher 95% intervals use standard error 1/√(n − k − 2) on the Fisher scale. The table includes three correlations between DRD2, CMKLR2 and GABBR1, plus two comparator correlations of DRD2 with GABBR2 and CMKLR1. The p_Holm20 column adjusts for all five pairs in four cohort–region combinations. It addresses the 20 post hoc tests within this table. It cannot account for selection after the previous cortical ranking analysis. I did not condition on the cortical module score or formally compare regions. The labels r_target_genes in ../data/M02_secondary_comparisons.csv refer to the same within-striatal correlations in SEA-AD. The P values in that earlier file test differences in correlations with M02, a separate question.
+
+Run python check_direct.py with the supplied summary tables to check the direct P values, confidence intervals, Holm correction and agreement with the four corresponding SEA-AD DRD2 correlations in the original screen.

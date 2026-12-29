@@ -1,0 +1,2 @@
+analysis,moderator,target,panel,n0,n1,r0,r1,diff,pooled,pooled_p,interaction,se,df,low,high,p_HC3,me_r0,me_r1,me_diff,p_holm_6
+D1_D2,PD,D2-minus-D1,BICAN_only,18,75,0.0459650848,0.446311212,0.400346127,0.358130639,0.041122978,0.454903683,0.367966629,83,-0.276967142,1.18677451,0.21984777,0.0275332137,0.45515013,0.427616916,1

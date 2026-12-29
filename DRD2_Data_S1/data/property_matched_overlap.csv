@@ -1,0 +1,5 @@
+rule,statistic,draws,observed,null_mean,p025,p975,max,ge28,p_upper
+all_joint,M02,99999,28,13.5765757658,9,19,24,0,1e-05
+all_joint,maximum_across_8,99999,28,13.9457894579,10,19,24,0,1e-05
+joint_positive,M02,99999,28,14.6813668137,10,20,26,0,1e-05
+joint_positive,maximum_across_8,99999,28,14.9814398144,11,20,26,0,1e-05

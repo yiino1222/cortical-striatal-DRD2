@@ -1,0 +1,3 @@
+panel,group,n_genes,rank,rank_abs,rank_extendedQC,r2,other_median,boot_fraction_first,boot_fraction_top10,boot_median_rank,loo_best,loo_worst,boot_diff_vs_median_lo,boot_diff_vs_median_hi
+31,GPCR,443,1,2,2,0.5970503782,-0.09503519526,0.3184,0.8478,2,1,2,0.2249856107,0.9806184793
+M02,GPCR,443,1,1,,0.6759676682,-0.08557924049,0.418,0.914,2,1,2,0.4045994508,1.01639203
